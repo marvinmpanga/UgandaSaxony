@@ -2,6 +2,8 @@
 
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SeoHeaders;
+use App\Services\SeoService;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             HandleInertiaRequests::class,
             SecurityHeaders::class,
+            SeoHeaders::class,
         ]);
 
         $middleware->alias([
@@ -44,7 +47,10 @@ return Application::configure(basePath: dirname(__DIR__))
                 && ! $request->expectsJson()
                 && ! ($status === 500 && config('app.debug'))
             ) {
-                return Inertia::render('public/ErrorPage', ['status' => $status])
+                return Inertia::render('public/ErrorPage', [
+                    'status' => $status,
+                    'seo' => app(SeoService::class)->forError($status),
+                ])
                     ->toResponse($request)
                     ->setStatusCode($status);
             }

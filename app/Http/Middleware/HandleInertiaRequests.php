@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Page;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 use Inertia\Middleware;
@@ -55,6 +56,7 @@ class HandleInertiaRequests extends Middleware
                     ->orderBy('nav_order')
                     ->get(['id', 'title', 'slug', 'is_homepage'])
                 : [],
+            'seo' => fn () => app(SeoService::class)->default(),
         ];
     }
 }

@@ -34,10 +34,11 @@ export function SmartLink({ href, className, children }: { href: string; classNa
     );
 }
 
-export function RichTextSection({ content }: { content: Content }) {
+export function RichTextSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     return (
         <SectionShell width="narrow">
             <SectionHeading
+                as={isPrimaryHeading ? 'h1' : 'h2'}
                 index={content.index}
                 label={content.label}
                 title={String(content.heading ?? '')}
@@ -86,7 +87,7 @@ export function ImageSection({ content }: { content: Content }) {
 /**
  * Editorial About / Image+Text section inspired by Image 2: divided header with pill CTA, clean rounded photo, and structured copy.
  */
-export function ImageTextSection({ content }: { content: Content }) {
+export function ImageTextSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const imageRight = content.image_position === 'right';
     const ctaLabel = String(content.cta_label ?? '');
     const paragraphs = splitParagraphs(content.body);
@@ -96,6 +97,7 @@ export function ImageTextSection({ content }: { content: Content }) {
     return (
         <SectionShell>
             <SectionHeading
+                as={isPrimaryHeading ? 'h1' : 'h2'}
                 index={content.index}
                 label={content.label}
                 title={String(content.heading ?? '')}
@@ -210,13 +212,14 @@ function CountUp({ value }: { value: string }) {
     );
 }
 
-export function StatsSection({ content }: { content: Content }) {
+export function StatsSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const items: Array<{ value?: string; label?: string }> = Array.isArray(content.items) ? content.items : [];
 
     return (
         <SectionShell className="py-16 sm:py-24">
             {content.heading && (
                 <SectionHeading
+                    as={isPrimaryHeading ? 'h1' : 'h2'}
                     title={String(content.heading)}
                     accent={content.accent ? String(content.accent) : undefined}
                     align="center"
@@ -246,15 +249,16 @@ export function StatsSection({ content }: { content: Content }) {
 /**
  * Authoritative dark-surface numbered showcase inspired by Images 6 & 7.
  */
-export function FeaturedCardsSection({ content }: { content: Content }) {
+export function FeaturedCardsSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const cards: Array<{ title?: string; description?: string; link_label?: string; link_url?: string; image_url?: string }> =
         Array.isArray(content.cards) ? content.cards : [];
+    const HeadingTag = isPrimaryHeading ? 'h1' : 'h2';
 
     return (
         <SectionShell className="bg-primary text-white">
             <div className="relative mb-12 pb-8">
                 <div className="flex items-end justify-between gap-6">
-                    <h2
+                    <HeadingTag
                         className="max-w-2xl text-3xl font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-4xl lg:text-5xl"
                         style={{ fontFamily: 'var(--font-display)' }}
                     >
@@ -262,7 +266,7 @@ export function FeaturedCardsSection({ content }: { content: Content }) {
                             title={String(content.heading ?? '')}
                             accent={content.accent ? String(content.accent) : undefined}
                         />
-                    </h2>
+                    </HeadingTag>
                     <ArrowUpRight className="hidden h-7 w-7 shrink-0 text-white/70 sm:block" />
                 </div>
                 <span aria-hidden="true" className="line-draw absolute inset-x-0 bottom-0 h-px bg-white/20" />
@@ -302,7 +306,7 @@ export function FeaturedCardsSection({ content }: { content: Content }) {
     );
 }
 
-export function PartnerLogosSection({ content }: { content: Content }) {
+export function PartnerLogosSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const logos: Array<{
         name?: string;
         image_url?: string;
@@ -316,12 +320,13 @@ export function PartnerLogosSection({ content }: { content: Content }) {
             ? String(content.image_url)
             : '/images/legacy/hero-5.jpg';
     const parallaxRef = useParallax<HTMLDivElement>(26);
+    const HeadingTag = isPrimaryHeading ? 'h1' : 'h2';
 
     return (
         <SectionShell className="bg-muted/40">
             <div className="relative grid items-end gap-6 pb-10 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-6">
-                    <h2
+                    <HeadingTag
                         className="text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-primary sm:text-5xl lg:text-[3.25rem]"
                         style={{ fontFamily: 'var(--font-display)' }}
                     >
@@ -329,7 +334,7 @@ export function PartnerLogosSection({ content }: { content: Content }) {
                             title={String(content.heading ?? '')}
                             accent={content.accent ? String(content.accent) : undefined}
                         />
-                    </h2>
+                    </HeadingTag>
                     {(content.tagline || content.label) && (
                         <p
                             className="mt-3 text-lg text-primary/80 sm:text-xl"
@@ -424,8 +429,9 @@ export function PartnerLogosSection({ content }: { content: Content }) {
 /**
  * Full-bleed rounded photo CTA banner with dark gradient overlay and pill button, inspired by Images 4 & 5.
  */
-export function CtaSection({ content }: { content: Content }) {
+export function CtaSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const bgImage = String(content.image_url || '/images/legacy/hero-1.jpg');
+    const HeadingTag = isPrimaryHeading ? 'h1' : 'h2';
 
     return (
         <SectionShell>
@@ -438,7 +444,7 @@ export function CtaSection({ content }: { content: Content }) {
                 />
                 <div className="absolute inset-0 -z-10 bg-black/55" />
                 <div className="relative mx-auto max-w-3xl">
-                    <h2
+                    <HeadingTag
                         className="text-4xl font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl"
                         style={{ fontFamily: 'var(--font-display)' }}
                     >
@@ -446,7 +452,7 @@ export function CtaSection({ content }: { content: Content }) {
                             title={String(content.heading ?? '')}
                             accent={content.accent ? String(content.accent) : undefined}
                         />
-                    </h2>
+                    </HeadingTag>
                     {content.body && (
                         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
                             {String(content.body)}

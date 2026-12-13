@@ -31,7 +31,7 @@ interface ArticlesPagination {
  * Events / news cards with staggered editorial layout and infinite-scroll lazy loading.
  * Selecting a card navigates to its dedicated event read page.
  */
-export function ArticlesSection({ content }: { content: Content }) {
+export function ArticlesSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const initialItems: ArticleItem[] = React.useMemo(() => {
         const all: ArticleItem[] = Array.isArray(content.items) ? content.items : [];
         return content.limit ? all.slice(0, Number(content.limit)) : all;
@@ -119,6 +119,7 @@ export function ArticlesSection({ content }: { content: Content }) {
     return (
         <SectionShell pattern="halftone-dual">
             <SectionHeading
+                as={isPrimaryHeading ? 'h1' : 'h2'}
                 index={content.index}
                 label={content.label}
                 title={String(content.heading ?? '')}
@@ -147,7 +148,7 @@ export function ArticlesSection({ content }: { content: Content }) {
                             {item.image_url && (
                                 <img
                                     src={item.image_url}
-                                    alt=""
+                                    alt={item.title}
                                     loading="lazy"
                                     className="h-full w-full object-cover"
                                 />
@@ -252,7 +253,7 @@ function entrySlug(entry: DirectoryEntry): string {
  * Partner schools / organisations directory: category tabs, partnership filter, search.
  * Each card links to its dedicated partner page.
  */
-export function DirectorySection({ content }: { content: Content }) {
+export function DirectorySection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const entries: DirectoryEntry[] = Array.isArray(content.entries) ? content.entries : [];
     const groups: string[] = Array.isArray(content.groups) ? content.groups : Array.from(new Set(entries.map((e) => e.group)));
     const [group, setGroup] = React.useState(groups[0] ?? '');
@@ -270,7 +271,7 @@ export function DirectorySection({ content }: { content: Content }) {
 
     return (
         <SectionShell>
-            <SectionHeading index={content.index} label={content.label} title={String(content.heading ?? '')} accent={content.accent} description={content.body} divided />
+            <SectionHeading as={isPrimaryHeading ? 'h1' : 'h2'} index={content.index} label={content.label} title={String(content.heading ?? '')} accent={content.accent} description={content.body} divided />
 
             <div className="grid gap-10 lg:grid-cols-[260px_1fr] lg:gap-14">
                 <div className="flex gap-2 overflow-x-auto border-b border-border pb-3 no-scrollbar lg:flex-col lg:gap-1 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-6" role="tablist">

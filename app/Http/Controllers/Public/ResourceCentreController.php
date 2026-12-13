@@ -4,11 +4,14 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\ResourceItem;
+use App\Services\SeoService;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class ResourceCentreController extends Controller
 {
+    public function __construct(private readonly SeoService $seo) {}
+
     public function index(): Response
     {
         $resources = ResourceItem::query()
@@ -37,6 +40,7 @@ class ResourceCentreController extends Controller
         return Inertia::render('public/ResourceCentreIndex', [
             'resources' => $resources,
             'categories' => $categories,
+            'seo' => $this->seo->forResourceIndex(),
         ]);
     }
 
@@ -78,6 +82,7 @@ class ResourceCentreController extends Controller
             ],
             'related' => $related,
             'editUrl' => "/admin/resource-centre/{$resource->id}/edit",
+            'seo' => $this->seo->forResource($resource),
         ]);
     }
 }

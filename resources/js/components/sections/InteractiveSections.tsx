@@ -81,7 +81,7 @@ function GroupBody({ group }: { group: InfoGroup }) {
  * - Short narrative tabs render as asymmetric 1/3–2/3 numbered hairline rows
  * - Structured/long tabs (or `accordion: true`) render as numbered `+` / `−` hairline accordions
  */
-export function TabsSection({ content }: { content: Content }) {
+export function TabsSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const tabs: InfoTab[] = Array.isArray(content.tabs) ? content.tabs : [];
     const [active, setActive] = React.useState(0);
     const [open, setOpen] = React.useState<number | null>(0);
@@ -93,6 +93,7 @@ export function TabsSection({ content }: { content: Content }) {
         <SectionShell>
             {content.heading && (
                 <SectionHeading
+                    as={isPrimaryHeading ? 'h1' : 'h2'}
                     index={content.index}
                     label={content.label}
                     title={String(content.heading)}
@@ -259,7 +260,7 @@ interface Person {
 /**
  * Team carousel with scroll-snap and prev/next controls.
  */
-export function PeopleSection({ content }: { content: Content }) {
+export function PeopleSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const people: Person[] = Array.isArray(content.people) ? content.people : [];
     const track = React.useRef<HTMLDivElement | null>(null);
     const scrollBy = (direction: 1 | -1) => track.current?.scrollBy({ left: direction * 320, behavior: 'smooth' });
@@ -268,6 +269,7 @@ export function PeopleSection({ content }: { content: Content }) {
         <SectionShell>
             <div className="flex flex-wrap items-end justify-between gap-6">
                 <SectionHeading
+                    as={isPrimaryHeading ? 'h1' : 'h2'}
                     index={content.index}
                     label={content.label}
                     title={String(content.heading ?? '')}
@@ -322,7 +324,7 @@ export function PeopleSection({ content }: { content: Content }) {
 /**
  * Contact details beside an underlined-field form, as in the reference design.
  */
-export function ContactSection({ content }: { content: Content }) {
+export function ContactSection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const details: Array<{ label: string; lines: string[] }> = Array.isArray(content.details) ? content.details : [];
     const { data, setData, post, processing, errors, reset, wasSuccessful } = useForm({
         from_name: '',
@@ -345,7 +347,7 @@ export function ContactSection({ content }: { content: Content }) {
 
     return (
         <SectionShell>
-            <SectionHeading index={content.index} label={content.label} title={String(content.heading ?? 'Get in touch')} accent={content.accent} description={content.body} divided />
+            <SectionHeading as={isPrimaryHeading ? 'h1' : 'h2'} index={content.index} label={content.label} title={String(content.heading ?? 'Get in touch')} accent={content.accent} description={content.body} divided />
             <div className="grid gap-14 lg:grid-cols-[2fr_3fr] lg:gap-16">
                 <div className="space-y-8">
                     {details.map((detail, i) => {
@@ -424,7 +426,7 @@ interface GalleryItem {
 /**
  * Masonry-style gallery with a lightbox (arrow keys + Escape).
  */
-export function GallerySection({ content }: { content: Content }) {
+export function GallerySection({ content, isPrimaryHeading = false }: { content: Content; isPrimaryHeading?: boolean }) {
     const items: GalleryItem[] = Array.isArray(content.items) ? content.items : [];
     const [index, setIndex] = React.useState<number | null>(null);
 
@@ -455,6 +457,7 @@ export function GallerySection({ content }: { content: Content }) {
     return (
         <SectionShell width="wide">
             <SectionHeading
+                as={isPrimaryHeading ? 'h1' : 'h2'}
                 index={content.index}
                 label={content.label}
                 title={String(content.heading ?? 'Frames of')}

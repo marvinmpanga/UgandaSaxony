@@ -1,0 +1,16 @@
+{
+    "name": "Uganda–Saxony Partnership",
+    "short_name": "Uganda–Saxony",
+    "description": "Strengthening cooperation between schools, civil society organisations and institutions in Uganda and the Free State of Saxony.",
+    "start_url": "/",
+    "display": "browser",
+    "background_color": "#ffffff",
+    "theme_color": "#20534f",
+    "icons": [
+        {
+            "src": "/images/legacy/logo.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

@@ -37,6 +37,7 @@ interface SectionHeadingProps {
     align?: 'left' | 'center';
     divided?: boolean;
     action?: React.ReactNode;
+    as?: 'h1' | 'h2';
 }
 
 /**
@@ -85,7 +86,10 @@ export function SectionHeading({
     align = 'left',
     divided = false,
     action,
+    as = 'h2',
 }: SectionHeadingProps) {
+    const HeadingTag = as;
+
     return (
         <div
             className={cn(
@@ -95,12 +99,12 @@ export function SectionHeading({
             )}
         >
             <div className={cn('max-w-3xl', align === 'center' && 'mx-auto')}>
-                <h2
+                <HeadingTag
                     className="text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-primary sm:text-5xl lg:text-[3.25rem]"
                     style={{ fontFamily: 'var(--font-display)' }}
                 >
                     <SplitHeading title={title} accent={accent} />
-                </h2>
+                </HeadingTag>
                 {description && <p className="mt-4 text-lg leading-relaxed text-muted-foreground sm:text-xl">{description}</p>}
             </div>
             {action && <div className="shrink-0">{action}</div>}

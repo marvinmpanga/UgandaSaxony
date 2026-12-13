@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\Widgets\CmsStatsOverview;
 use App\Filament\Widgets\LatestArticlesWidget;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SeoHeaders;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -73,6 +74,7 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
                 SecurityHeaders::class,
+                SeoHeaders::class,
             ])
             ->authMiddleware([
                 Authenticate::class,

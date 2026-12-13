@@ -136,6 +136,35 @@ class ArticleResource extends Resource
                                     ->maxLength(255),
                             ]),
                     ]),
+                Forms\Components\Section::make('Search Engine Optimization (SEO)')
+                    ->relationship('seo')
+                    ->description('Optional overrides for search engine listings and social media link previews. Leave blank to generate automatically.')
+                    ->columns(2)
+                    ->collapsible()
+                    ->collapsed()
+                    ->schema([
+                        Forms\Components\TextInput::make('title')
+                            ->label('Meta Title')
+                            ->maxLength(160)
+                            ->helperText('Recommended: 50–60 characters. Leave blank to use the default title.'),
+                        Forms\Components\TextInput::make('robots')
+                            ->label('Robots Directive')
+                            ->maxLength(100)
+                            ->placeholder('e.g. index, follow or noindex, nofollow'),
+                        Forms\Components\Textarea::make('description')
+                            ->label('Meta Description')
+                            ->rows(2)
+                            ->maxLength(320)
+                            ->helperText('Recommended: 120–160 characters. Leave blank to generate from the summary.')
+                            ->columnSpanFull(),
+                        Forms\Components\TextInput::make('canonical_url')
+                            ->label('Canonical URL')
+                            ->url()
+                            ->rule('url:http,https')
+                            ->maxLength(500)
+                            ->placeholder('Leave blank to use the default page URL')
+                            ->columnSpanFull(),
+                    ]),
             ]);
     }
 

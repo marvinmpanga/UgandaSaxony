@@ -1,5 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
+import { SeoHead } from '@/components/SeoHead';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
 interface ErrorPageProps {
@@ -33,7 +34,7 @@ export default function ErrorPage({ status }: ErrorPageProps) {
 
     return (
         <PublicLayout hasDarkHero={false}>
-            <Head title={`${status} — ${info.title}`} />
+            <SeoHead fallbackTitle={`${status} — ${info.title}`} />
 
             <section className="flex min-h-[70vh] items-center justify-center px-5 pt-32 pb-20 sm:px-8 sm:pt-40 sm:pb-28">
                 <div className="mx-auto flex max-w-lg flex-col items-center text-center">

@@ -12,12 +12,16 @@ use App\Models\Partner;
 use App\Models\ProfileTemplate;
 use App\Models\SiteStat;
 use App\Models\TeamMember;
+use App\Services\SeoService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PageController extends Controller
 {
+    public function __construct(private readonly SeoService $seo) {}
+
     public function home(): Response
     {
         $page = Page::query()
@@ -56,10 +60,11 @@ class PageController extends Controller
         return Inertia::render('public/PageView', [
             'page' => $page,
             'featuredArticles' => $heroArticles,
+            'seo' => $this->seo->forPage($page),
         ]);
     }
 
-    public function show(string $slug): Response
+    public function show(string $slug): Response|RedirectResponse
     {
         $page = Page::query()
             ->published()
@@ -67,10 +72,15 @@ class PageController extends Controller
             ->with(['sections' => fn ($query) => $query->where('is_visible', true)->orderBy('sort_order')])
             ->firstOrFail();
 
+        if ($page->is_homepage) {
+            return redirect()->route('home', status: 301);
+        }
+
         $this->hydrateDynamicSections($page);
 
         return Inertia::render('public/PageView', [
             'page' => $page,
+            'seo' => $this->seo->forPage($page),
         ]);
     }
 

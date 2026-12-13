@@ -1,5 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowLeft, ArrowUpRight, Calendar, MapPin } from 'lucide-react';
+import { SeoHead } from '@/components/SeoHead';
 import { RichContent } from '@/components/ui/rich-content';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import type { ArticleItem } from '@/types';
@@ -16,9 +17,7 @@ interface EventShowProps {
 export default function EventShow({ event, relatedEvents, editUrl }: EventShowProps) {
     return (
         <PublicLayout editUrl={editUrl ?? undefined} hasDarkHero={false}>
-            <Head title={`${event.title} | Events`}>
-                {event.excerpt && <meta name="description" content={event.excerpt} />}
-            </Head>
+            <SeoHead fallbackTitle={`${event.title} | Events`} />
 
             {/* ── Editorial article header ── */}
             <section className="pt-28 pb-8 sm:pt-36 sm:pb-10">
@@ -150,7 +149,7 @@ export default function EventShow({ event, relatedEvents, editUrl }: EventShowPr
                                         {item.image_url && (
                                             <img
                                                 src={item.image_url}
-                                                alt=""
+                                                alt={item.title}
                                                 loading="lazy"
                                                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                                             />

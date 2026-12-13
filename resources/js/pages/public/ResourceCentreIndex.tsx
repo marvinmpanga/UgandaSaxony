@@ -1,6 +1,7 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowUpRight, BookOpen, Calendar, FileDown, Search } from 'lucide-react';
 import * as React from 'react';
+import { SeoHead } from '@/components/SeoHead';
 import { SectionPattern } from '@/components/sections/SectionPattern';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { cn } from '@/lib/utils';
@@ -56,12 +57,7 @@ export default function ResourceCentreIndex({ resources, categories }: ResourceC
 
     return (
         <PublicLayout hasDarkHero={false}>
-            <Head title="Resource Centre | Uganda–Saxony Partnership">
-                <meta
-                    name="description"
-                    content="Guides, reports, funding opportunities, and general information for the Uganda–Saxony Partnership."
-                />
-            </Head>
+            <SeoHead fallbackTitle="Resource Centre" />
 
             {/* Core Reference Guides (clean unboxed hairline rows matching homepage rhythm) */}
             <section className="pt-28 pb-12 sm:pt-36 sm:pb-16">

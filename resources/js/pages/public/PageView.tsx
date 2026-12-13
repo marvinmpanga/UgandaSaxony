@@ -1,7 +1,7 @@
-import { Head } from '@inertiajs/react';
+import { SeoHead } from '@/components/SeoHead';
 import { SectionRenderer } from '@/components/sections/SectionRenderer';
 import { PublicLayout } from '@/layouts/PublicLayout';
-import type { Page } from '@/types';
+import type { Page, PageSection } from '@/types';
 
 interface FeaturedArticle {
     title: string;
@@ -46,12 +46,21 @@ export default function PageView({ page, isPreview = false, featuredArticles = [
 
     const startsWithFullHero = sections[0]?.type === 'hero' && !Boolean(sections[0]?.content?.compact);
     const hasDarkHero = startsWithFullHero;
+    const firstContentIndex = startsWithFullHero
+        ? -1
+        : sections.findIndex((section) => !(section.type === 'hero' && Boolean(section.content?.compact)));
+    const firstContentSection: PageSection | null = firstContentIndex >= 0 ? sections[firstContentIndex] : null;
+    const firstSectionHasHeading = Boolean(
+        firstContentSection &&
+            (firstContentSection.type === 'gallery' ||
+                firstContentSection.type === 'contact' ||
+                (firstContentSection.type !== 'image' && Boolean(firstContentSection.content?.heading))),
+    );
+    const needsFallbackH1 = !startsWithFullHero && !firstSectionHasHeading && sections.length > 0;
 
     return (
         <PublicLayout isPreview={isPreview} editUrl="/admin" hasDarkHero={hasDarkHero}>
-            <Head title={page.meta_title || page.title}>
-                {page.meta_description && <meta name="description" content={page.meta_description} />}
-            </Head>
+            <SeoHead fallbackTitle={page.meta_title || page.title} />
 
             {sections.length === 0 ? (
                 <div className="mx-auto max-w-4xl px-4 py-40 text-center">
@@ -60,8 +69,13 @@ export default function PageView({ page, isPreview = false, featuredArticles = [
                 </div>
             ) : (
                 <div className={startsWithFullHero ? '' : 'pt-20 sm:pt-24'}>
+                    {needsFallbackH1 && <h1 className="sr-only">{page.title}</h1>}
                     {sections.map((section, idx) => (
-                        <SectionRenderer key={section.id ?? idx} section={section} />
+                        <SectionRenderer
+                            key={section.id ?? idx}
+                            section={section}
+                            isPrimaryHeading={idx === firstContentIndex && firstSectionHasHeading}
+                        />
                     ))}
                 </div>
             )}

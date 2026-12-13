@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\RichTextSanitizer;
+use App\Services\SeoService;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RalphJSmit\Laravel\SEO\Support\HasSEO;
+use RalphJSmit\Laravel\SEO\Support\SEOData;
 
 #[Fillable([
     'title',
@@ -27,7 +30,12 @@ use Illuminate\Support\Str;
 ])]
 class ResourceItem extends Model
 {
-    use SoftDeletes;
+    use HasSEO, SoftDeletes;
+
+    public function getDynamicSEOData(): SEOData
+    {
+        return app(SeoService::class)->seoDataForResource($this);
+    }
 
     /**
      * @return array<string, string>

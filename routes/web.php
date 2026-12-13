@@ -6,6 +6,7 @@ use App\Http\Controllers\Public\EventController;
 use App\Http\Controllers\Public\PageController as PublicPageController;
 use App\Http\Controllers\Public\PartnerController as PublicPartnerController;
 use App\Http\Controllers\Public\ResourceCentreController;
+use App\Http\Controllers\Public\SeoController;
 use Illuminate\Support\Facades\Route;
 
 // Authentication (custom branded Staff Sign In page used for Filament too)
@@ -44,6 +45,9 @@ foreach ([
         Route::redirect('/'.$legacyPath, '/'.$newPath, 301);
     }
 }
+
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 
 Route::get('/', [PublicPageController::class, 'home'])->name('home');
 Route::get('/events/feed', [EventController::class, 'feed'])->name('events.feed');

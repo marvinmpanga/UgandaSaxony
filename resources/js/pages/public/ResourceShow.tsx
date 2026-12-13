@@ -1,5 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowLeft, ArrowUpRight, Calendar, FileDown } from 'lucide-react';
+import { SeoHead } from '@/components/SeoHead';
 import { RichContent } from '@/components/ui/rich-content';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
@@ -36,9 +37,7 @@ export default function ResourceShow({ resource, related, editUrl }: ResourceSho
 
     return (
         <PublicLayout editUrl={editUrl ?? undefined} hasDarkHero={false}>
-            <Head title={`${resource.title} | Resource Centre`}>
-                {resource.excerpt && <meta name="description" content={resource.excerpt} />}
-            </Head>
+            <SeoHead fallbackTitle={`${resource.title} | Resource Centre`} />
 
             <section className="pt-28 pb-8 sm:pt-36 sm:pb-10">
                 <div className="mx-auto max-w-4xl border-b border-border px-5 pb-10 sm:px-8">

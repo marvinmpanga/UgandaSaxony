@@ -122,6 +122,35 @@ export interface SelectOption {
     label: string;
 }
 
+export interface SeoData {
+    title: string;
+    description: string;
+    canonical: string | null;
+    robots: string;
+    og: {
+        type: string;
+        site_name: string;
+        locale: string;
+        title: string;
+        description: string;
+        url: string | null;
+        image: string;
+        image_alt: string;
+        published_time?: string | null;
+        modified_time?: string | null;
+        section?: string | null;
+    };
+    twitter: {
+        card: string;
+        site: string | null;
+        title: string;
+        description: string;
+        image: string;
+        image_alt: string;
+    };
+    json_ld: Array<Record<string, unknown>>;
+}
+
 export interface SharedProps {
     auth: {
         user: AuthUser | null;
@@ -131,5 +160,12 @@ export interface SharedProps {
         error: string | null;
     };
     navigation: NavPage[];
+    seo?: SeoData;
     [key: string]: unknown;
+}
+
+declare module 'react' {
+    interface HTMLAttributes<T> {
+        'head-key'?: string;
+    }
 }

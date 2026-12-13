@@ -7,11 +7,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Models\PageSection;
 use App\Models\Partner;
+use App\Services\SeoService;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PartnerController extends Controller
 {
+    public function __construct(private readonly SeoService $seo) {}
+
     /**
      * Render a dedicated profile page for a partner school or organisation.
      */
@@ -57,6 +60,7 @@ class PartnerController extends Controller
                 'backUrl' => $isSchool ? '/partner-schools' : '/partner-organisations',
                 'backLabel' => $isSchool ? 'Back to partner schools' : 'Back to partner organisations',
                 'editUrl' => "/admin/partners/{$partner->id}/edit",
+                'seo' => $this->seo->forPartner($partner, $isSchool),
             ]);
         }
 
@@ -147,6 +151,7 @@ class PartnerController extends Controller
             'backUrl' => '/'.$matchedPage->slug,
             'backLabel' => 'Back to '.strtolower($matchedPage->title),
             'editUrl' => "/admin/pages/{$matchedPage->id}/edit",
+            'seo' => $this->seo->forDirectoryPartner($matchedEntry, $matchedPage),
         ]);
     }
 

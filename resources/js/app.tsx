@@ -7,7 +7,15 @@ import { Toaster } from 'sonner';
 const appName = import.meta.env.VITE_APP_NAME || 'Uganda–Saxony Partnership';
 
 createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: (title) => {
+        if (!title) {
+            return appName;
+        }
+
+        return /uganda[–-]saxony partnership/i.test(title) || title.includes(appName)
+            ? title
+            : `${title} | ${appName}`;
+    },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')) as any,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

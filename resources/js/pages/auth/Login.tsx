@@ -1,6 +1,7 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import * as React from 'react';
+import { SeoHead } from '@/components/SeoHead';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -23,7 +24,7 @@ export default function Login() {
 
     return (
         <div className="theme-public relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#20534f] p-4 sm:p-8 lg:p-10">
-            <Head title="Staff Sign In" />
+            <SeoHead fallbackTitle="Staff Sign In" />
 
             {/* SVG clip-path for the subtle slanted right edge on desktop */}
             <svg width="0" height="0" className="absolute" aria-hidden="true">

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\RichTextSanitizer;
+use App\Services\SeoService;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RalphJSmit\Laravel\SEO\Support\HasSEO;
+use RalphJSmit\Laravel\SEO\Support\SEOData;
 
 #[Fillable([
     'title', 'slug', 'tag', 'location', 'event_date',
@@ -20,7 +23,12 @@ use Illuminate\Support\Str;
 ])]
 class Article extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, HasSEO, SoftDeletes;
+
+    public function getDynamicSEOData(): SEOData
+    {
+        return app(SeoService::class)->seoDataForArticle($this);
+    }
 
     /**
      * @return array<string, string>

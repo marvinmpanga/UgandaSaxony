@@ -1,6 +1,7 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowLeft, ArrowUpRight, ExternalLink, MapPin } from 'lucide-react';
-import { RichContent, stripHtml } from '@/components/ui/rich-content';
+import { SeoHead } from '@/components/SeoHead';
+import { RichContent } from '@/components/ui/rich-content';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
 interface Partner {
@@ -46,13 +47,9 @@ export default function PartnerShow({
     backLabel = 'Back to all partners',
     editUrl,
 }: Props) {
-    const plainSummary = stripHtml(partner.description);
-
     return (
         <PublicLayout editUrl={editUrl ?? undefined} hasDarkHero={false}>
-            <Head title={`${partner.name} | Partners`}>
-                {plainSummary && <meta name="description" content={plainSummary.slice(0, 160)} />}
-            </Head>
+            <SeoHead fallbackTitle={`${partner.name} | Partners`} />
 
             {/* Header */}
             <section className="pt-28 pb-8 sm:pt-36 sm:pb-10">

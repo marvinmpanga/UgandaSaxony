@@ -141,7 +141,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                         {slide.image_url && (
                             <img
                                 src={slide.image_url}
-                                alt=""
+                                alt={isActive ? (slide.heading || 'Uganda–Saxony Partnership') : ''}
                                 className={cn(
                                     'h-full w-full object-cover object-center will-change-transform',
                                     isActive && 'hero-bg-in',
@@ -246,10 +246,12 @@ export function HeroSection({ content }: HeroSectionProps) {
 /* Staggered cascade entrance (matching Vicshoot's 300ms-stepped reveal) + instant exit */
 function SlideContent({ slide, exiting = false }: { slide: HeroSlide; exiting?: boolean }) {
     const hasSubbar = Boolean(slide.subheading || slide.primary_cta_label || slide.secondary_cta_label);
+    const HeadingTag = exiting ? 'p' : 'h1';
 
     return (
         <div className={cn('max-w-4xl', exiting && 'hero-cascade-out')}>
-            <h1
+            <HeadingTag
+                aria-hidden={exiting || undefined}
                 className={cn(
                     'line-clamp-2 font-bold leading-[1.1] tracking-[-0.03em] text-white',
                     !exiting && 'hero-cascade-y',
@@ -267,7 +269,7 @@ function SlideContent({ slide, exiting = false }: { slide: HeroSlide; exiting?: 
                         <span className="title-accent">{slide.accent}</span>
                     </>
                 )}
-            </h1>
+            </HeadingTag>
             {hasSubbar && (
                 <div className="mt-7 flex flex-col gap-5 border-t border-white/20 pt-5 sm:flex-row sm:items-center sm:justify-between">
                     {(slide.primary_cta_label || slide.secondary_cta_label) && (

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Services\SeoService;
 use Filament\Facades\Filament;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,9 +19,11 @@ class AuthenticatedSessionController extends Controller
     /**
      * Show the branded Staff Sign In page.
      */
-    public function create(): Response
+    public function create(SeoService $seo): Response
     {
-        return Inertia::render('auth/Login');
+        return Inertia::render('auth/Login', [
+            'seo' => $seo->forAuth('Staff Sign In'),
+        ]);
     }
 
     /**
